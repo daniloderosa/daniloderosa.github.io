@@ -118,7 +118,7 @@ body.sim #prompt, body.sim #choices, body.sim #leaders, body.sim #feed, body.sim
 #howBody ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
 #howBody b { color: var(--mint); font-weight: 600; }
 #howBody .src { font-size: 12px; color: var(--dim); }
-@media (max-width: 560px) { #stats .two { grid-template-columns: 1fr; } }
+html.phone #stats .two { grid-template-columns: 1fr; }
 /* Invitation to simulate: dark veil, highlighted button, arrow and text */
 #hint { position: absolute; inset: 0; z-index: 8; background: rgba(3, 8, 18, .55); cursor: pointer; }
 #hint svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -191,19 +191,19 @@ body:not(.detail) #feed, body:not(.detail) #phase, body:not(.detail) .opt small 
 .panel p.credit { font-size: 12px; opacity: .85; }
 .panel .result { font: 600 18px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--white); }
 
-@media (max-width: 560px) {
-  #prompt { top: calc(64px + env(safe-area-inset-top, 0px)); } /* controls fit on one row: the menu holds the rest */
-  #feed, body.tv #feed { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); justify-items: end; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); max-width: 70%; }
-  .opt { font-size: 12px; padding: 6px 7px; }
-  #controls { flex-wrap: nowrap; align-items: flex-start; }
-  #menuBtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; min-height: 36px; padding: 0; }
-  #menuBtn[aria-expanded="true"] { background: var(--mint); color: var(--ink); }
-  #ctrlMenu { display: none; position: absolute; right: 0; top: calc(100% + 6px); flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; min-width: 210px; padding: 12px; background: rgba(9, 24, 42, .97); border-top: 3px solid var(--mint); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
-  #controls.open #ctrlMenu { display: flex; }
-  #ctrlMenu .seg button { flex: 1; }
-  #ctrlMenu #newBtn { margin-top: 6px; background: var(--bar-2); }
-  .mlabel { display: block; font: 600 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-}
+/* Phone layout: html.phone is set by script (narrow screen, or a phone in "desktop site" mode, see pageZoom) */
+html.phone #menu { padding-top: calc(60px + env(safe-area-inset-top, 0px)); } /* start menu below the controls row */
+html.phone #prompt { top: calc(64px + env(safe-area-inset-top, 0px)); } /* controls fit on one row: the menu holds the rest */
+html.phone #feed, html.phone body.tv #feed { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); justify-items: end; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); max-width: 70%; }
+html.phone .opt { font-size: 12px; padding: 6px 7px; }
+html.phone #controls { flex-wrap: nowrap; align-items: flex-start; }
+html.phone #menuBtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; min-height: 36px; padding: 0; }
+html.phone #menuBtn[aria-expanded="true"] { background: var(--mint); color: var(--ink); }
+html.phone #ctrlMenu { display: none; position: absolute; right: 0; top: calc(100% + 6px); flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; min-width: 210px; padding: 12px; background: rgba(9, 24, 42, .97); border-top: 3px solid var(--mint); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+html.phone #controls.open #ctrlMenu { display: flex; }
+html.phone #ctrlMenu .seg button { flex: 1; }
+html.phone #ctrlMenu #newBtn { margin-top: 6px; background: var(--bar-2); }
+html.phone .mlabel { display: block; font: 600 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 </style>
 
 <div id="app">
@@ -640,6 +640,23 @@ const col = hex => new THREE.Color(hex).convertSRGBToLinear(); // sRGB colours -
 const C = { halfW: 4.115, halfWD: 5.485, halfL: 11.885, service: 6.4, floorX: 12, floorZ: 21 };
 const COL = { outer: '#8db8ea', inner: '#6a7997', line: 0xf4f7fb, board: '#141a36', stands: '#040b1c' };
 
+// ---------- Phones ----------
+// Chrome for Android in "desktop site" mode (and some other browsers) ignores the viewport tag: the page is laid out
+// about 980px wide on a ~400px touch screen and everything looks tiny. Then the page is zoomed back to the screen width.
+let pageZoom = 1;
+function fitPhone() {
+  const touch = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
+  const k = touch ? innerWidth / screen.width : 1;
+  pageZoom = k > 1.3 ? k : 1;
+  document.documentElement.style.zoom = pageZoom === 1 ? '' : String(pageZoom);
+  document.documentElement.classList.toggle('phone', innerWidth / pageZoom <= 560); // same breakpoint as before
+}
+fitPhone();
+addEventListener('resize', fitPhone);
+const isPhoneUI = () => document.documentElement.classList.contains('phone');
+// getBoundingClientRect on a zoomed page returns screen pixels: back to the page's CSS pixels
+const rectOf = el => { const r = el.getBoundingClientRect(), z = pageZoom; return { left: r.left / z, right: r.right / z, top: r.top / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z }; };
+
 // ---------- Renderer and scene ----------
 const canvas = $('stage');
 // WebGL: first with antialiasing, then with lighter settings. If the browser gives no WebGL context at all
@@ -656,8 +673,8 @@ const renderer = (() => {
   document.getElementById('app').appendChild(box);
   throw new Error('WebGL context not available');
 })();
-const mobile = Math.min(innerWidth, innerHeight) < 600;
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const mobile = Math.min(innerWidth, innerHeight) / pageZoom < 600;
+renderer.setPixelRatio(Math.min((devicePixelRatio || 1) * pageZoom, 3)); // zoomed page: more pixels for the same canvas
 renderer.outputEncoding = T3.sRGBEncoding;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T3.PCFSoftShadowMap;
@@ -1469,7 +1486,7 @@ function volleyPoint(p1, k, t0 = 0) {
 
 // ---------- Graphics ----------
 // In TV view the commentary sits at the bottom, just right of the scoreboard (whose width changes with the sets)
-function placeFeed() { const r = $('bug').getBoundingClientRect(); if (r.width) document.body.style.setProperty('--feed-left', Math.round(r.right + 14) + 'px'); }
+function placeFeed() { const r = rectOf($('bug')); if (r.width) document.body.style.setProperty('--feed-left', Math.round(r.right + 14) + 'px'); }
 addEventListener('resize', placeFeed);
 function updateBug() {
   const sc = G.sc, a = sc.pts.A, b = sc.pts.B, L = ['0', '15', '30', '40'];
@@ -1550,7 +1567,7 @@ function layoutChoices() {
   const n = items.length, bw = Math.min(150, (w - 32 - (n - 1) * 6) / n);
   const lift = view === 'pov' ? Math.min(h * .2, 130) : 26;
   // labels never go above the bottom of the "pick the shot" prompt (on phones the controls push it lower)
-  const pr = $('prompt'), top0 = Math.max(112, pr.hidden ? 0 : pr.getBoundingClientRect().bottom + 8);
+  const pr = $('prompt'), top0 = Math.max(112, pr.hidden ? 0 : rectOf(pr).bottom + 8);
   items.forEach(it => { it.x = it.ax; it.y = clamp(it.ay - lift, Math.min(h - 40, top0 + it.st.el.offsetHeight), h - 40); it.st.el.style.width = bw + 'px'; });
   for (let pass = 0; pass < 4; pass++) {
     for (let i = 1; i < n; i++) { const d = items[i].x - items[i - 1].x, need = bw + 6; if (d < need) { items[i - 1].x -= (need - d) / 2; items[i].x += (need - d) / 2; } }
@@ -1855,9 +1872,9 @@ let hintRes = null;
 function showSimHint() {
   const b = $('simBtn'); if (b.hidden) return Promise.resolve();
   document.body.classList.add('hint'); $('hint').hidden = false;
-  const r = b.getBoundingClientRect(), W = innerWidth, tx = $('hintText');
+  const r = rectOf(b), W = $('app').clientWidth, tx = $('hintText');
   // text below and left of the button, curved arrow from the text to the button
-  const bx = r.left + r.width * .35, by = r.bottom + 6, txR = Math.max(250, Math.min(W - 16, r.left + r.width * .25)), txT = by + Math.min(150, innerHeight * .22);
+  const bx = r.left + r.width * .35, by = r.bottom + 6, txR = Math.max(250, Math.min(W - 16, r.left + r.width * .25)), txT = by + Math.min(150, $('app').clientHeight * .22);
   tx.style.right = (W - txR) + 'px'; tx.style.top = txT + 'px';
   const sx = txR - Math.min(190, txR - 40), sy = txT - 12;
   $('hintArrow').setAttribute('d', `M ${sx} ${sy} C ${sx - 10} ${by + 50}, ${bx - 70} ${by + 70}, ${bx} ${by + 6}`);
@@ -1970,7 +1987,6 @@ $('modeNormal').onclick = () => setDetail(false); $('modeDetail').onclick = () =
 // ---------- Cameras ----------
 const camPos = new V3(0, 10.5, 43.4), camLook = new V3(0, 0, 1.9), tmpA = new V3(), tmpB = new V3();
 let camFov = 16, firstFrame = true, povHold = null;
-const phoneUI = matchMedia('(max-width: 560px)'); // same breakpoint as the mobile layout
 const ZOOM = { y: 22, z: 14, l: -6, f: 40 };
 function updateCamera(dt, time) {
   const aspect = camera.aspect, inMenu = !$('menu').hidden;
@@ -1982,7 +1998,7 @@ function updateCamera(dt, time) {
     const dist = Math.hypot(y, z - C.halfL), hf = 2 * Math.atan(7.4 / dist);
     fov = Math.max(lerp(16, 40, u), T3.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / aspect)));
     near = lerp(24, 1, u);
-    if (G && !inMenu && choosing && phoneUI.matches) {
+    if (G && !inMenu && choosing && isPhoneUI()) {
       // phones, your turn: closer on the opponent's half, so the options sit lower and clear of the prompt
       // (your player may leave the frame)
       const Z = window.__zoom || ZOOM; tp.set(0, Z.y, Z.z); tl.set(0, 0, Z.l); fov = Z.f; near = 1;
