@@ -1,6 +1,7 @@
 // Website version: one complete HTML page per language (the built game is a fragment) plus the rig file.
 // Usage (from the project folder): node sim3d/build_site.mjs <website static folder>
-// Writes <static>/finals-simulator/ (English) and <static>/it/finals-simulator/ (Italian).
+// Writes <static>/torino-jv1w/ (English) and <static>/torino-jv1w/it/ (Italian).
+// Unlisted address: not linked from the site and not indexed, shared only by link.
 // Chat apps (WhatsApp, Telegram) do not run JavaScript and read one preview image per address,
 // so each language needs its own page with its own preview tags.
 import fs from "node:fs";
@@ -11,7 +12,7 @@ if (!stat) {
   process.exit(1);
 }
 const SITE = "https://daniloderosa.github.io";
-const PATH = { en: "/finals-simulator/", it: "/it/finals-simulator/" };
+const PATH = { en: "/torino-jv1w/", it: "/torino-jv1w/it/" };
 const TEXT = {
   en: {
     title: "ATP Finals Simulator",
@@ -59,6 +60,7 @@ function page(lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- unlisted: reachable only by link -->
 ${lang === "en" ? redirect : ""}<title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.description)}">
 <link rel="alternate" hreflang="${lang}" href="${url}">

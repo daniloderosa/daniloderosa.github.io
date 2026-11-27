@@ -1,6 +1,6 @@
 # ATP Finals Simulator: how it works
 
-The playable game is in `static/finals-simulator/` (English page) and `static/it/finals-simulator/` (Italian page). This folder holds the engine, the tools that build and calibrate the player models, and the source of the 3D version. The game is bilingual: like the rest of the website, the English page sends visitors whose browser prefers Italian to the Italian page, and the language can be changed in the start menu before the first match. Each page has its own link preview image (`static/og-finals-simulator-en.png`, `static/og-finals-simulator-it.png`), because chat apps read one image per address.
+The playable game is in `static/torino-jv1w/` (English page) and `static/torino-jv1w/it/` (Italian page): an unlisted address, not linked from the website and not indexed by search engines. This folder holds the engine, the tools that build and calibrate the player models, and the source of the 3D version. The game is bilingual: like the rest of the website, the English page sends visitors whose browser prefers Italian to the Italian page, and the language can be changed in the start menu before the first match. Each page has its own link preview image (`static/og-finals-simulator-en.png`, `static/og-finals-simulator-it.png`), because chat apps read one image per address.
 
 ---
 
