@@ -156,11 +156,38 @@ export const projects = [
  *             date         mese e anno, in maiuscolo
  *             title, description, href, alt, cta
  *             image        anteprima 16:10 in static/previews/, una per lingua
+ *                          (la stessa, se il grafico ha una lingua sola)
  *
  * PER AGGIUNGERE UNA SFIDA: copia un blocco e mettilo IN CIMA (la piu recente
  * sta per prima), poi cambia i campi. Contatore e griglia si aggiornano da soli.
  */
 export const challenges = [
+  {
+    id: "long-way",
+    year: 2026,
+    en: {
+      tag: "DREAM DESTINATIONS",
+      date: "SEPTEMBER 2026",
+      title: "Long way to a good show",
+      description:
+        "Eight dream destinations, measured in kilometers from Turin and in (made-up) odds of catching a Kendrick Lamar show there.",
+      href: "https://daniloderosa.github.io/plot_twist/september_26/?lang=en",
+      image: "/previews/sfida-settembre.jpg",
+      alt: "Preview — souvenir magnets of the destinations on stems of different heights, lined up along a yellow tape measure",
+      cta: "Open the challenge",
+    },
+    it: {
+      tag: "DESTINAZIONI DA SOGNO",
+      date: "SETTEMBRE 2026",
+      title: "Long way to a good show",
+      description:
+        "Otto destinazioni da sogno, misurate in chilometri da Torino e in probabilità (inventate) di vederci un concerto di Kendrick Lamar.",
+      href: "https://daniloderosa.github.io/plot_twist/september_26/?lang=it",
+      image: "/previews/sfida-settembre.jpg",
+      alt: "Anteprima — calamite delle destinazioni su aste di altezza diversa, allineate lungo un metro giallo",
+      cta: "Apri la sfida",
+    },
+  },
   {
     id: "dieci-minuti",
     year: 2026,
