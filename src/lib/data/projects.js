@@ -169,7 +169,7 @@ export const challenges = [
       date: "AUGUST 2026",
       title: "Ten minutes sitting and watching",
       description:
-        "Ten minutes on a bench in the Giardini Cavour, in Turin: my heart rate, dog after dog.",
+        "I sat for ten minutes on a bench in the Giardini Cavour, in Turin, looking at dogs and measuring my heart rate.",
       href: "https://daniloderosa.github.io/plot_twist/august_26/?lang=en",
       image: "/previews/sfida-agosto-en.jpg",
       alt: "Preview — green heart rate trace on a black background, with photos of the dogs I spotted pinned to the minutes",
@@ -180,7 +180,7 @@ export const challenges = [
       date: "AGOSTO 2026",
       title: "Dieci minuti fermo a osservare",
       description:
-        "Dieci minuti su una panchina dei Giardini Cavour, a Torino: il mio battito cardiaco, cane dopo cane.",
+        "Mi sono seduto per dieci minuti su una panchina dei Giardini Cavour, a Torino, a guardare i cani e a misurare il mio battito cardiaco.",
       href: "https://daniloderosa.github.io/plot_twist/august_26/?lang=it",
       image: "/previews/sfida-agosto-it.jpg",
       alt: "Anteprima — tracciato verde del battito cardiaco su fondo nero, con le foto dei cani avvistati agganciate ai minuti",
@@ -195,7 +195,7 @@ export const challenges = [
       date: "JUNE 2026",
       title: "La Pausa",
       description:
-        "A game: a day at the office, from 9 to 6. Every break you take becomes a data point and, at the end of the day, a chart.",
+        "A game: a day at the office, from 9 to 6. Try to take as many breaks as possible without getting seen by your boss.",
       href: "https://daniloderosa.github.io/plot_twist/june_26/?lang=en",
       image: "/previews/sfida-giugno-en.jpg",
       alt: "Preview — game screen: a stylized office with the boss, energy and stress bars, and buttons to work or take a break",
@@ -206,7 +206,7 @@ export const challenges = [
       date: "GIUGNO 2026",
       title: "La Pausa",
       description:
-        "Un gioco: una giornata in ufficio, dalle 9 alle 18. Ogni pausa che ti concedi diventa un dato, e a fine giornata un grafico.",
+        "Un gioco per simulare una giornata in ufficio, dalle 9 alle 18. Cerca di prendere più pause possibili senza farti beccare dal capo.",
       href: "https://daniloderosa.github.io/plot_twist/june_26/?lang=it",
       image: "/previews/sfida-giugno-it.jpg",
       alt: "Anteprima — schermata del gioco: un ufficio stilizzato con il capo, le barre di energia e stress e i pulsanti per lavorare o fare una pausa",
