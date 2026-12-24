@@ -22,6 +22,9 @@
  *             apre con ?lang=it in fondo all'indirizzo. Surface speed per ora
  *             ha un solo indirizzo, uguale nelle due lingue.
  *
+ * SFIDE DI DATA VISUALIZATION. L'elenco `challenges`, piu sotto, alimenta la
+ * seconda sezione della pagina.
+ *
  * PER AGGIUNGERE UN ARTICOLO: copia un blocco, cambia i campi, metti
  * href: '/articles/<slug>/' (en) e '/it/articoli/<slug>/' (it).
  */
@@ -141,6 +144,80 @@ export const projects = [
   },
 ];
 
+/**
+ * SFIDE: le partecipazioni a "Oh, plot!", la sfida mensile di Plot Twist
+ * Dataviz Lab. Le pagine stanno nella repository plot_twist.
+ *
+ * Campi:
+ *   id        chiave interna, non appare a schermo
+ *   year      anno, serve al contatore in alto
+ *   en / it   testi nella lingua:
+ *             tag          tema del mese, in maiuscolo
+ *             date         mese e anno, in maiuscolo
+ *             title, description, href, alt, cta
+ *             image        anteprima 16:10 in static/previews/, una per lingua
+ *
+ * PER AGGIUNGERE UNA SFIDA: copia un blocco e mettilo IN CIMA (la piu recente
+ * sta per prima), poi cambia i campi. Contatore e griglia si aggiornano da soli.
+ */
+export const challenges = [
+  {
+    id: "dieci-minuti",
+    year: 2026,
+    en: {
+      tag: "PEOPLE WATCHING",
+      date: "AUGUST 2026",
+      title: "Ten minutes sitting and watching",
+      description:
+        "Ten minutes on a bench in the Giardini Cavour, in Turin: my heart rate, dog after dog.",
+      href: "https://daniloderosa.github.io/plot_twist/august_26/?lang=en",
+      image: "/previews/sfida-agosto-en.jpg",
+      alt: "Preview — green heart rate trace on a black background, with photos of the dogs I spotted pinned to the minutes",
+      cta: "Open the challenge",
+    },
+    it: {
+      tag: "PEOPLE WATCHING",
+      date: "AGOSTO 2026",
+      title: "Dieci minuti fermo a osservare",
+      description:
+        "Dieci minuti su una panchina dei Giardini Cavour, a Torino: il mio battito cardiaco, cane dopo cane.",
+      href: "https://daniloderosa.github.io/plot_twist/august_26/?lang=it",
+      image: "/previews/sfida-agosto-it.jpg",
+      alt: "Anteprima — tracciato verde del battito cardiaco su fondo nero, con le foto dei cani avvistati agganciate ai minuti",
+      cta: "Apri la sfida",
+    },
+  },
+  {
+    id: "la-pausa",
+    year: 2026,
+    en: {
+      tag: "THE BREAK",
+      date: "JUNE 2026",
+      title: "La Pausa",
+      description:
+        "A game: a day at the office, from 9 to 6. Every break you take becomes a data point and, at the end of the day, a chart.",
+      href: "https://daniloderosa.github.io/plot_twist/june_26/?lang=en",
+      image: "/previews/sfida-giugno-en.jpg",
+      alt: "Preview — game screen: a stylized office with the boss, energy and stress bars, and buttons to work or take a break",
+      cta: "Open the challenge",
+    },
+    it: {
+      tag: "LA PAUSA",
+      date: "GIUGNO 2026",
+      title: "La Pausa",
+      description:
+        "Un gioco: una giornata in ufficio, dalle 9 alle 18. Ogni pausa che ti concedi diventa un dato, e a fine giornata un grafico.",
+      href: "https://daniloderosa.github.io/plot_twist/june_26/?lang=it",
+      image: "/previews/sfida-giugno-it.jpg",
+      alt: "Anteprima — schermata del gioco: un ufficio stilizzato con il capo, le barre di energia e stress e i pulsanti per lavorare o fare una pausa",
+      cta: "Apri la sfida",
+    },
+  },
+];
+
+/* Sito degli organizzatori della sfida, uguale nelle due lingue */
+export const challengesUrl = "https://www.plottwistdatavizlab.com";
+
 /* Testi della pagina */
 export const projectsPage = {
   en: {
@@ -150,6 +227,15 @@ export const projectsPage = {
     heading: "Projects",
     lead: "Essays and interactive graphics, mostly about tennis, but also on other topics. The articles often include interactive visualizations and charts.",
     counter: "PROJECTS",
+    challengesCounter: "CHALLENGES",
+    projectsHeading: "Tennis",
+    challenges: {
+      heading: "Data visualization",
+      quote: "One theme a month, with a visualization to invent.",
+      text: "These are my entries for “Oh, plot!”, the monthly challenge by Plot Twist Dataviz Lab.",
+      cta: "Discover Plot Twist Dataviz Lab",
+      badge: "CHALLENGE",
+    },
     categories: { tennis: "TENNIS", other: "OTHER" },
     pitch: {
       title: "Have a dataset worth a closer look?",
@@ -164,6 +250,15 @@ export const projectsPage = {
     heading: "Progetti",
     lead: "Saggi e grafici interattivi costruiti a tema tennis (la maggior parte) oppure altre tematiche. Negli articoli sono spesso presenti visualizzazioni e grafici interattivi.",
     counter: "PROGETTI",
+    challengesCounter: "SFIDE",
+    projectsHeading: "Tennis",
+    challenges: {
+      heading: "Data visualization",
+      quote: "Un tema al mese con una visualizzazione da inventare.",
+      text: "Sono le mie partecipazioni a “Oh, plot!”, la sfida mensile di Plot Twist Dataviz Lab.",
+      cta: "Scopri Plot Twist Dataviz Lab",
+      badge: "SFIDA",
+    },
     categories: { tennis: "TENNIS", other: "ALTRO" },
     pitch: {
       title: "Hai un dataset che merita uno sguardo?",
