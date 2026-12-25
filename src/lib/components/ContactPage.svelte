@@ -125,7 +125,6 @@
   .kind {
     font-family: var(--font-mono);
     font-size: var(--type-label-xs);
-    letter-spacing: var(--tracking-label-wide);
   }
 
   .channel {
@@ -138,7 +137,6 @@
   .handle {
     font-family: var(--font-mono);
     font-size: var(--type-label-s);
-    letter-spacing: var(--tracking-soft);
   }
 
   .more {

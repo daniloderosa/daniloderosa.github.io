@@ -34,7 +34,6 @@
     color: var(--foot-fg);
     font-family: var(--font-mono);
     font-size: var(--type-label-xs);
-    letter-spacing: var(--tracking-label);
   }
 
   ul {
@@ -49,11 +48,11 @@
   a {
     color: var(--foot-fg);
     text-decoration: none;
-    text-transform: uppercase;
-    /* Area tattile da 44x44 anche per etichette corte come "X". */
+    /* Area tattile da 44x44 anche per etichette corte come "X": il testo
+       sta a sinistra, in linea con la firma qui sopra. */
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     min-height: var(--tap-min);
     min-width: var(--tap-min);
   }
@@ -72,6 +71,11 @@
       align-items: center;
       gap: var(--space-3) var(--space-5);
       padding: var(--space-2) var(--page-pad-wide);
+    }
+
+    /* Qui i profili stanno a destra: lo spazio in piu della "X" va a sinistra. */
+    a {
+      justify-content: flex-end;
     }
   }
 </style>

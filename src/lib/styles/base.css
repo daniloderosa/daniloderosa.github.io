@@ -88,12 +88,11 @@ img {
   text-wrap: pretty;
 }
 
-/* Etichetta mono in lime sopra un blocco ("STRUMENTI", "DI COSA...") */
+/* Etichetta mono in accento sopra un blocco ("Strumenti", "Di cosa...") */
 .label {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--type-label-s);
-  letter-spacing: var(--tracking-label-wide);
+  font-size: var(--type-cta);
   color: var(--acc);
 }
 
@@ -132,8 +131,7 @@ img {
   padding: 0 var(--space-5);
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: var(--type-label);
-  letter-spacing: var(--tracking-label-wide);
+  font-size: var(--type-cta);
   transition: opacity 0.2s, border-color 0.2s, color 0.2s;
 }
 

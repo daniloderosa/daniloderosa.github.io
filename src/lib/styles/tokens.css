@@ -135,9 +135,9 @@
   --type-name: 52px;
   --type-name-line: 54px;
   /* Il nome sta su una riga accanto al menu lingua: il corpo si riduce solo
-     se lo spazio non basta (il nome e largo circa 6.8 volte il corpo; 140px
-     sono i margini piu il menu). */
-  --type-name-m: min(34px, calc((100vw - 140px) / 6.8));
+     se lo spazio non basta (il nome e largo circa 7.35 volte il corpo; 141px
+     sono i due margini, il menu lingua e lo spazio che li separa). */
+  --type-name-m: min(34px, calc((100vw - 141px) / 7.35));
   --type-name-line-m: 37px;
 
   /* Motto sotto il nome - Spectral corsivo */
@@ -203,10 +203,10 @@
   --type-small: 16.5px;
   --type-small-line: 25px;
 
-  /* Etichette in maiuscoletto mono, dalla piu grande alla piu piccola */
-  --type-label: 12px;     /* pulsanti, nastro scorrevole */
-  --type-label-s: 11px;   /* etichette di sezione, navigazione */
-  --type-label-xs: 10px;  /* footer, didascalie */
+  /* Etichette in mono, dalla piu grande alla piu piccola */
+  --type-label: 12px;     /* tema e data delle schede, nastro scorrevole */
+  --type-label-s: 11px;   /* menu, nastro su telefono, profili in Contatti */
+  --type-label-xs: 11px;  /* footer, didascalie */
 
   /* Tabellone del punteggio */
   --type-score-name: 18px;
@@ -287,7 +287,7 @@
   --portrait-max: 420px;             /* larghezza massima della foto */
 
   /* Corpi minori fuori scala */
-  --type-cta: 15px;                  /* "Open the project" */
+  --type-cta: 15px;                  /* link d'azione, pulsanti, etichette di sezione */
   --type-gsm: 14px;                  /* GAME · SET · MATCH su desktop */
   --type-gsm-m: 9px;                 /* GAME · SET · MATCH su telefono: sta accanto al tabellone */
   --type-arrow: 28px;                /* freccia dell'indice in home */
@@ -295,7 +295,7 @@
 
   /* Spaziatura fra le lettere, altre varianti */
   --tracking-soft: 0.1em;            /* etichette lunghe, anteprime */
-  --tracking-label-wide: 0.14em;     /* pulsanti, GAME · SET · MATCH */
+  --tracking-label-wide: 0.14em;     /* GAME · SET · MATCH */
   --tracking-gsm-m: 0.06em;          /* GAME · SET · MATCH su telefono */
   --tracking-wide-m: 0.22em;         /* sottotitolo della chiamata IN, mobile */
 

@@ -8,7 +8,8 @@
  * Campi:
  *   id        chiave interna, non appare a schermo
  *   year      anno di pubblicazione (serve anche al contatore in alto)
- *   category  'tennis' oppure 'other': decide l'etichetta sull'anteprima
+ *   category  'tennis' oppure 'other': con 'other' compare un'etichetta
+ *             sull'anteprima
  *   external  true = progetto in un'altra repository, si apre in una scheda nuova
  *   video     anteprima animata (MP4) in static/previews/, oppure assente
  *   poster    primo fotogramma del video (PNG): si vede prima che parta, e
@@ -41,7 +42,7 @@ export const projects = [
     video: null,
     poster: null,
     en: {
-      tag: "COMPUTER VISION",
+      tag: "Computer vision",
       title: "Alcaraz and Shelton, tracked frame by frame",
       description:
         "Court, ball and players tracked from the broadcast of the Paris 2026 final: shots, bounces and movement, on an ordinary processor.",
@@ -50,7 +51,7 @@ export const projects = [
       cta: "Read the article",
     },
     it: {
-      tag: "COMPUTER VISION",
+      tag: "Computer vision",
       title: "Alcaraz e Shelton, tracciati frame per frame",
       description:
         "Campo, palla e giocatori tracciati dal video della finale di Parigi 2026: colpi, rimbalzi e spostamenti, con un normale processore.",
@@ -68,7 +69,7 @@ export const projects = [
     video: null,
     poster: null,
     en: {
-      tag: "TOURNAMENTS",
+      tag: "Tournaments",
       title: "How Musetti won the ATP 250 in Lyon",
       description:
         "Five interactive charts on the second serve, the return and the backhand of Lorenzo Musetti's week in Lyon.",
@@ -78,7 +79,7 @@ export const projects = [
       cta: "Read the article",
     },
     it: {
-      tag: "TORNEI",
+      tag: "Tornei",
       title: "Come Musetti ha vinto il torneo 250 di Lione",
       description:
         "Cinque grafici interattivi su seconda di servizio, risposta e rovescio di Lorenzo Musetti nella settimana di Lione.",
@@ -97,7 +98,7 @@ export const projects = [
     video: "/previews/surface.mp4",
     poster: "/previews/surface.png",
     en: {
-      tag: "SURFACES",
+      tag: "Surfaces",
       title: "Has tennis become all the same?",
       description:
         "An interactive look at how surfaces differ, and whether it is true that tournaments now all look alike.",
@@ -106,12 +107,12 @@ export const projects = [
       cta: "Open the project",
     },
     it: {
-      tag: "SUPERFICI",
+      tag: "Superfici",
       title: "Il tennis è diventato tutto uguale?",
       description:
         "Uno sguardo interattivo a come le superfici differiscono e se è vero che i tornei ora si assomigliano tutti.",
       href: "https://daniloderosa.github.io/tennis_surface_speed/",
-      alt: "Anteprima — grafico a linee, velocità delle 3 diversi superfici (erba, cemento, terra) nel corso degli anni",
+      alt: "Anteprima — grafico a linee, velocità delle 3 diverse superfici (erba, cemento, terra) nel corso degli anni",
       cta: "Apri il progetto",
     },
   },
@@ -124,7 +125,7 @@ export const projects = [
     video: "/previews/atp_top100.mp4",
     poster: "/previews/atp_top100.png",
     en: {
-      tag: "RANKING",
+      tag: "Ranking",
       title: "The ATP top 100 numbers, every Monday",
       description:
         "An interactive page to compare the stats of the ATP top 100 (updated every Monday).",
@@ -133,7 +134,7 @@ export const projects = [
       cta: "Open the project",
     },
     it: {
-      tag: "CLASSIFICA",
+      tag: "Classifica",
       title: "I numeri dei top 100 ATP, ogni lunedì",
       description:
         "Una pagina interattiva per confrontare le statistiche dei top 100 ATP (aggiornata ogni lunedì).",
@@ -152,8 +153,8 @@ export const projects = [
  *   id        chiave interna, non appare a schermo
  *   year      anno, serve al contatore in alto
  *   en / it   testi nella lingua:
- *             tag          tema del mese, in maiuscolo
- *             date         mese e anno, in maiuscolo
+ *             tag          tema del mese
+ *             date         mese e anno
  *             title, description, href, alt, cta
  *             image        anteprima 16:10 in static/previews/, una per lingua
  *                          (la stessa, se il grafico ha una lingua sola)
@@ -166,8 +167,8 @@ export const challenges = [
     id: "long-way",
     year: 2026,
     en: {
-      tag: "DREAM DESTINATIONS",
-      date: "SEPTEMBER 2026",
+      tag: "Dream destinations",
+      date: "September 2026",
       title: "Long way to a good show",
       description:
         "Eight dream destinations, measured in kilometers from Turin and in (made-up) odds of catching a Kendrick Lamar show there.",
@@ -177,8 +178,8 @@ export const challenges = [
       cta: "Open the challenge",
     },
     it: {
-      tag: "DESTINAZIONI DA SOGNO",
-      date: "SETTEMBRE 2026",
+      tag: "Destinazioni da sogno",
+      date: "settembre 2026",
       title: "Long way to a good show",
       description:
         "Otto destinazioni da sogno, misurate in chilometri da Torino e in probabilità (inventate) di vederci un concerto di Kendrick Lamar.",
@@ -192,8 +193,8 @@ export const challenges = [
     id: "dieci-minuti",
     year: 2026,
     en: {
-      tag: "PEOPLE WATCHING",
-      date: "AUGUST 2026",
+      tag: "People watching",
+      date: "August 2026",
       title: "Ten minutes sitting and watching",
       description:
         "I sat for ten minutes on a bench in the Giardini Cavour, in Turin, looking at dogs and measuring my heart rate.",
@@ -203,8 +204,8 @@ export const challenges = [
       cta: "Open the challenge",
     },
     it: {
-      tag: "PEOPLE WATCHING",
-      date: "AGOSTO 2026",
+      tag: "People watching",
+      date: "agosto 2026",
       title: "Dieci minuti fermo a osservare",
       description:
         "Mi sono seduto per dieci minuti su una panchina dei Giardini Cavour, a Torino, a guardare i cani e a misurare il mio battito cardiaco.",
@@ -218,8 +219,8 @@ export const challenges = [
     id: "la-pausa",
     year: 2026,
     en: {
-      tag: "THE BREAK",
-      date: "JUNE 2026",
+      tag: "The break",
+      date: "June 2026",
       title: "La Pausa",
       description:
         "A game: a day at the office, from 9 to 6. Try to take as many breaks as possible without getting seen by your boss.",
@@ -229,8 +230,8 @@ export const challenges = [
       cta: "Open the challenge",
     },
     it: {
-      tag: "LA PAUSA",
-      date: "GIUGNO 2026",
+      tag: "La pausa",
+      date: "giugno 2026",
       title: "La Pausa",
       description:
         "Un gioco per simulare una giornata in ufficio, dalle 9 alle 18. Cerca di prendere più pause possibili senza farti beccare dal capo.",
@@ -252,22 +253,21 @@ export const projectsPage = {
     description:
       "Essays and interactive graphics, mostly about tennis, but also on other topics.",
     heading: "Projects",
-    lead: "Essays and interactive graphics, mostly about tennis, but also on other topics. The articles often include interactive visualizations and charts.",
-    counter: "PROJECTS",
-    challengesCounter: "CHALLENGES",
+    lead: "Essays and interactive graphics, mostly about tennis, but also on other topics.",
+    counter: "projects",
+    challengesCounter: "challenges",
     projectsHeading: "Tennis",
     challenges: {
       heading: "Data visualization",
       quote: "One theme a month, with a visualization to invent.",
       text: "These are my entries for “Oh, plot!”, the monthly challenge by Plot Twist Dataviz Lab.",
       cta: "Discover Plot Twist Dataviz Lab",
-      badge: "CHALLENGE",
     },
-    categories: { tennis: "TENNIS", other: "OTHER" },
+    categories: { other: "Other" },
     pitch: {
       title: "Have a dataset worth a closer look?",
       text: "Collaborations and consulting on data visualization and sports performance analysis.",
-      cta: "WRITE TO ME",
+      cta: "Write to me",
     },
   },
   it: {
@@ -275,22 +275,21 @@ export const projectsPage = {
     description:
       "Saggi e grafici interattivi costruiti a tema tennis (la maggior parte) oppure altre tematiche.",
     heading: "Progetti",
-    lead: "Saggi e grafici interattivi costruiti a tema tennis (la maggior parte) oppure altre tematiche. Negli articoli sono spesso presenti visualizzazioni e grafici interattivi.",
-    counter: "PROGETTI",
-    challengesCounter: "SFIDE",
+    lead: "Saggi e grafici interattivi, soprattutto sul tennis ma anche su altri temi.",
+    counter: "progetti",
+    challengesCounter: "sfide",
     projectsHeading: "Tennis",
     challenges: {
       heading: "Data visualization",
       quote: "Un tema al mese con una visualizzazione da inventare.",
       text: "Sono le mie partecipazioni a “Oh, plot!”, la sfida mensile di Plot Twist Dataviz Lab.",
       cta: "Scopri Plot Twist Dataviz Lab",
-      badge: "SFIDA",
     },
-    categories: { tennis: "TENNIS", other: "ALTRO" },
+    categories: { other: "Altro" },
     pitch: {
       title: "Hai un dataset che merita uno sguardo?",
       text: "Collaborazioni e consulenze su visualizzazioni dati e analisi di performance sportiva.",
-      cta: "SCRIVIMI",
+      cta: "Scrivimi",
     },
   },
 };
