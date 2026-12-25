@@ -33,16 +33,15 @@
     <HawkEye {lang} />
     <Ticker words={t.ticker} />
 
-    <!-- Indice delle pagine: 01 Progetti, 02 Chi sono, 03 Contatti -->
+    <!-- Indice delle pagine: Progetti, Chi sono, Contatti -->
     <nav class="index" aria-labelledby="index-label">
       <h2 class="sr-only" id="index-label">{t.home.indexLabel}</h2>
       <ol>
-        {#each t.home.index as item, i (item.page)}
+        {#each t.home.index as item (item.page)}
           <li>
             <a href={path(item.page, lang)}>
-              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="title">{item.title}</span>
-              <span class="chip">{item.chip}</span>
+              {#if item.chip}<span class="chip">{item.chip}</span>{/if}
               <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -79,6 +78,11 @@
     transition: background var(--ease-fast), color var(--ease-fast);
   }
 
+  /* L'ultima voce non ha filetto: c'e gia quello del footer. */
+  .index li:last-child a {
+    border-bottom: 0;
+  }
+
   .index a:hover,
   .index a:focus-visible {
     background: var(--foot-fg);
@@ -87,11 +91,6 @@
 
   .index a:focus-visible {
     outline-offset: calc(-2 * var(--nudge));
-  }
-
-  .num {
-    font-family: var(--font-mono);
-    font-size: var(--type-label-s);
   }
 
   .title {
@@ -110,8 +109,8 @@
     background: var(--ball);
     color: var(--on-acc);
     font-family: var(--font-mono);
-    font-size: var(--type-label-xs);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-label);
+    line-height: 1.4;
     padding: var(--space-1) var(--space-2);
   }
 
@@ -123,10 +122,6 @@
     .index a {
       gap: var(--space-5);
       padding: var(--space-6) var(--page-pad-wide);
-    }
-
-    .num {
-      font-size: var(--type-label);
     }
 
     .title {

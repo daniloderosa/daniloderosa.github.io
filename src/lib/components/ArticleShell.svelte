@@ -135,8 +135,7 @@
     text-decoration: none;
     color: var(--fg);
     font-family: var(--font-mono);
-    font-size: var(--type-label);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-cta);
   }
 
   .back:hover,

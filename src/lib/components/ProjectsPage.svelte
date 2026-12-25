@@ -41,8 +41,7 @@
         <ProjectCard
           item={project[lang]}
           year={project.year}
-          badge={t.categories[project.category === 'tennis' ? 'tennis' : 'other']}
-          primary={project.category === 'tennis'}
+          badge={project.category === 'tennis' ? undefined : t.categories.other}
           image={project[lang].image ?? project.image}
           video={project.video}
           poster={project.poster}
@@ -52,8 +51,8 @@
     </div>
   </section>
 
-  <!-- Sfide: la prima cella della griglia spiega di cosa si tratta, poi una
-       scheda per sfida. -->
+  <!-- Sfide: in alto, a tutta larghezza, di cosa si tratta; sotto, una scheda
+       per sfida. -->
   <section class="section" aria-labelledby="challenges-heading">
     <h2 class="section-title" id="challenges-heading">{t.challenges.heading}</h2>
     <div class="grid">
@@ -68,7 +67,6 @@
         <ProjectCard
           item={challenge[lang]}
           year={challenge[lang].date}
-          badge={t.challenges.badge}
           image={challenge[lang].image}
           challenge
           external
@@ -101,8 +99,8 @@
     gap: var(--space-1);
     margin: 0;
     font-family: var(--font-mono);
-    font-size: var(--type-label-s);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-label);
+    line-height: 1.5;
     color: var(--fg-2);
   }
 
@@ -181,7 +179,7 @@
     gap: var(--space-5) var(--space-7);
     margin-top: var(--space-7);
     padding: var(--space-5);
-    border: var(--line-thin) dashed var(--rule-2);
+    border: var(--border-thin);
   }
 
   .pitch-button {
@@ -214,7 +212,7 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Con due colonne la presentazione sta su una riga sua, sopra le schede */
+    /* Da due colonne in su la presentazione sta su una riga sua, sopra le schede */
     .about {
       grid-column: 1 / -1;
     }
@@ -238,10 +236,6 @@
   @media (min-width: 1024px) {
     .grid {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .about {
-      grid-column: auto;
     }
   }
 </style>

@@ -101,7 +101,7 @@
 
   .brand {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2);
     min-height: var(--tap-min);
     text-decoration: none;
@@ -138,7 +138,6 @@
     padding: 0 var(--space-3);
     font-family: var(--font-mono);
     font-size: var(--type-label-s);
-    letter-spacing: var(--tracking-label);
     color: var(--fg);
     text-decoration: none;
     border: var(--border-thin);

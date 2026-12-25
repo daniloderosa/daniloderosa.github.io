@@ -9,15 +9,15 @@ export const contactPage = {
     // Oggetto che compare gia scritto quando si clicca sull'indirizzo email.
     emailSubject: "Message from your website",
     // Traduzione delle categorie dei profili (campo `kind` in site.js)
-    kinds: { social: "SOCIAL", work: "WORK", code: "PROJECTS" },
-    topicsLabel: "WHAT WE CAN TALK ABOUT",
+    kinds: { social: "Social", work: "Work", code: "Projects" },
+    topicsLabel: "What we can talk about",
     topics: [
       "Commissioned articles, data stories and interactive graphics.",
       "Performance analysis for athletes, clubs and news media.",
       "Consulting on data visualization (sports and beyond).",
       "Talks, workshops and teaching on data visualization and performance analysis.",
     ],
-    projectLabel: "IF YOU ARE WRITING ABOUT A PROJECT",
+    projectLabel: "If you are writing about a project",
     project: [
       "Briefly tell me what your project is about, what data you already have and when you would need it. If you already have ideas or sample datasets, feel free to attach them.",
       "I generally work in Italian and English on CET time, but if you have other needs, let's talk.",
@@ -33,15 +33,15 @@ export const contactPage = {
     emailLabel: "Scrivi una email a",
     // Oggetto che compare gia scritto quando si clicca sull'indirizzo email.
     emailSubject: "Contatto dal sito",
-    kinds: { social: "SOCIAL", work: "LAVORO", code: "PROGETTI" },
-    topicsLabel: "DI COSA POSSIAMO PARLARE",
+    kinds: { social: "Social", work: "Lavoro", code: "Progetti" },
+    topicsLabel: "Di cosa possiamo parlare",
     topics: [
       "Articoli, data story e grafici interattivi su commissione.",
       "Performance analysis per atleti, circoli e media giornalistici.",
       "Consulenze su data visualization (sportiva e non).",
       "Interventi, workshop e docenze a tema data visualization e performance analysis.",
     ],
-    projectLabel: "SE MI SCRIVI PER UN PROGETTO",
+    projectLabel: "Se mi scrivi per un progetto",
     project: [
       "Scrivimi brevemente il tema del tuo progetto, che dati hai già a disposizione e quando ti servirebbe. Se hai già delle idee o dei dataset di esempio allegali pure.",
       "Tendenzialmente lavoro in italiano e inglese con il fuso orario CET, ma se hai altre esigenze parliamone.",

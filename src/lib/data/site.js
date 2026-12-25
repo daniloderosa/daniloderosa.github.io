@@ -38,7 +38,7 @@ export const site = {
   en: {
     /* Intestazione delle pagine interne */
     homeLink: "Homepage",
-    nav: { projects: "PROJECTS", about: "ABOUT", contact: "CONTACT" },
+    nav: { projects: "Projects", about: "About", contact: "Contact" },
     navLabel: "Main menu",
     langNav: "Language",
     langLabel: "Leggi in italiano",
@@ -55,7 +55,7 @@ export const site = {
     ],
 
     /* Footer */
-    footer: "© 2026 — BUILT ON POINT-BY-POINT DATA",
+    footer: "© 2026 — Built on point-by-point data",
     socialLabel: "Profiles",
 
     /* Pulsanti e avvisi dei grafici degli articoli (ChartFrame, finestre) */
@@ -106,19 +106,20 @@ export const site = {
       callNoteShort: "MARGIN · 2.4 CM",
       mark: "2.4 CM",
 
-      /* L'indice delle pagine sotto il campo */
+      /* L'indice delle pagine sotto il campo. `chip` e facoltativo: si mette
+         solo se aggiunge qualcosa al titolo. */
       indexLabel: "Sections",
       index: [
-        { page: "projects", title: "Projects", chip: "ESSAYS AND GRAPHICS" },
-        { page: "about", title: "About", chip: "ABOUT ME" },
-        { page: "contact", title: "Contact", chip: "WRITE TO ME" },
+        { page: "projects", title: "Projects" },
+        { page: "about", title: "About" },
+        { page: "contact", title: "Contact", chip: "Write to me" },
       ],
     },
   },
 
   it: {
     homeLink: "Homepage",
-    nav: { projects: "PROGETTI", about: "CHI SONO", contact: "CONTATTI" },
+    nav: { projects: "Progetti", about: "Chi sono", contact: "Contatti" },
     navLabel: "Menu principale",
     langNav: "Lingua",
     langLabel: "Read in English",
@@ -133,7 +134,7 @@ export const site = {
       "SAGGI COSTRUITI SUI DATI",
     ],
 
-    footer: "© 2026 — COSTRUITO SU DATI PUNTO PER PUNTO",
+    footer: "© 2026 — Costruito su dati punto per punto",
     socialLabel: "Profili",
 
     /* Pulsanti e avvisi dei grafici degli articoli (ChartFrame, finestre) */
@@ -179,9 +180,9 @@ export const site = {
 
       indexLabel: "Sezioni",
       index: [
-        { page: "projects", title: "Progetti", chip: "SAGGI E GRAFICI" },
-        { page: "about", title: "Chi sono", chip: "SU DI ME" },
-        { page: "contact", title: "Contatti", chip: "SCRIVIMI" },
+        { page: "projects", title: "Progetti" },
+        { page: "about", title: "Chi sono" },
+        { page: "contact", title: "Contatti", chip: "Scrivimi" },
       ],
     },
   },

@@ -9,10 +9,10 @@
    *
    * item      testi del progetto gia nella lingua giusta
    * year      anno (o mese e anno, per le sfide), mostrato accanto al tag
-   * badge     etichetta sull'anteprima (TENNIS / ALTRO / SFIDA)
-   * primary   true = etichetta in accento (tennis), false = etichetta scura
-   * challenge true = scheda di una sfida: etichetta lime e immagine che
-   *           riempie il riquadro (le anteprime delle sfide sono gia in 16:10)
+   * badge     etichetta sull'anteprima, facoltativa: serve solo se dice
+   *           qualcosa che il titolo della sezione non dice gia
+   * challenge true = scheda di una sfida: l'immagine riempie il riquadro
+   *           (le anteprime delle sfide sono gia in 16:10)
    * video     anteprima animata (MP4), oppure assente
    * poster    primo fotogramma del video: si vede finche il video non parte
    *           e per sempre se chi visita ha chiesto "riduci movimento"
@@ -22,8 +22,7 @@
    * @type {{
    *   item: { tag: string, title: string, description: string, href: string, alt: string, cta: string },
    *   year: number | string,
-   *   badge: string,
-   *   primary?: boolean,
+   *   badge?: string,
    *   challenge?: boolean,
    *   image?: string | null,
    *   video?: string | null,
@@ -31,7 +30,7 @@
    *   external?: boolean
    * }}
    */
-  let { item, year, badge, primary = true, challenge = false, image = null, video = null, poster = null, external = false } = $props();
+  let { item, year, badge, challenge = false, image = null, video = null, poster = null, external = false } = $props();
 
   /** @type {HTMLVideoElement | undefined} */
   let player = $state();
@@ -73,7 +72,7 @@
         <!-- Anteprima non ancora disponibile: riquadro a righe con etichetta. -->
         <span class="placeholder" aria-hidden="true">[ {item.alt} ]</span>
       {/if}
-      <span class="badge" class:primary aria-hidden="true">{badge}</span>
+      {#if badge}<span class="badge" aria-hidden="true">{badge}</span>{/if}
     </div>
   </a>
 
@@ -146,24 +145,13 @@
     top: 0;
     padding: var(--space-1) var(--space-2);
     font-family: var(--font-mono);
-    font-size: var(--type-label-xs);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-label);
+    line-height: 1.4;
     background: var(--badge-bg);
     color: var(--badge-fg);
   }
 
-  .badge.primary {
-    background: var(--acc);
-    color: var(--on-acc);
-  }
-
-  /* Sfide: etichetta lime, che si legge anche sulle anteprime scure, e
-     immagine a tutto riquadro, senza filetti bianchi ai lati. */
-  .challenge .badge {
-    background: var(--ball);
-    color: var(--fg);
-  }
-
+  /* Sfide: immagine a tutto riquadro, senza filetti bianchi ai lati. */
   .challenge .thumb img {
     object-fit: cover;
   }
@@ -171,8 +159,8 @@
   .meta {
     margin: var(--space-3) 0 0;
     font-family: var(--font-mono);
-    font-size: var(--type-label-s);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-label);
+    line-height: 1.5;
     color: var(--acc);
   }
 
